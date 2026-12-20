@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import "./About.css";
+import { profile } from "../data/profile";
 import {
   Code2,
   GraduationCap,
@@ -80,7 +81,7 @@ function About() {
           </div>
 
           <h3>
-            Hello! I'm <span>Abhinav Sharma.</span>
+            Hello! I'm <span>{profile.name}.</span>
           </h3>
 
           <p>
@@ -136,12 +137,12 @@ function About() {
             </p>
 
             <span className="education-location">
-              Bhubaneswar, Odisha
+              {profile.education.location}
             </span>
 
             <div className="education-status">
               <span></span>
-              3rd Year · Undergraduate Student
+              Expected graduation: {profile.education.expectedGraduation}
             </div>
           </motion.div>
 

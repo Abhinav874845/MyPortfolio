@@ -11,50 +11,9 @@ import {
 
 import "./Skills.css";
 
-const skillGroups = [
-  {
-    number: "01",
-    title: "Programming Languages",
-    subtitle: "Building logic & solving problems",
-    icon: Code2,
-    skills: [
-      { name: "Java", level: "Intermediate" },
-      { name: "Python", level: "Intermediate" }
-    ]
-  },
-  {
-    number: "02",
-    title: "Frontend Development",
-    subtitle: "Creating modern web experiences",
-    icon: Monitor,
-    skills: [
-      { name: "HTML" },
-      { name: "CSS" },
-      { name: "JavaScript" },
-      { name: "React", level: "Learning" }
-    ]
-  },
-  {
-    number: "03",
-    title: "Database",
-    subtitle: "Working with structured data",
-    icon: Database,
-    skills: [
-      { name: "SQL", level: "Intermediate" }
-    ]
-  },
-  {
-    number: "04",
-    title: "Developer Tools",
-    subtitle: "Tools for development workflow",
-    icon: Wrench,
-    skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "VS Code" }
-    ]
-  }
-];
+import { skillGroups } from "../data/skills";
+
+const icons = { code: Code2, monitor: Monitor, database: Database, wrench: Wrench };
 
 function Skills() {
   return (
@@ -89,7 +48,7 @@ function Skills() {
       <div className="skills-grid">
 
         {skillGroups.map((group, index) => {
-          const Icon = group.icon;
+          const Icon = icons[group.iconName];
 
           return (
             <motion.div
@@ -134,21 +93,11 @@ function Skills() {
                     transition={{ delay: 0.15 + i * 0.08 }}
                     whileHover={{ y: -4 }}
                   >
-                    <span className="skill-tag-name">
-                      {skill.name}
+                    <span className="skill-tag-name">{skill.name}</span>
+                    <span className={`skill-level ${skill.level === "Learning" ? "learning" : skill.level ? "intermediate" : "unrated"}`}>
+                      {skill.level || "In toolkit"}
                     </span>
-
-                    {skill.level && (
-                      <span
-                        className={`skill-level ${
-                          skill.level === "Learning"
-                            ? "learning"
-                            : "intermediate"
-                        }`}
-                      >
-                        {skill.level}
-                      </span>
-                    )}
+                    {skill.indicator && <span className="skill-meter" role="meter" aria-label={`${skill.name} ${skill.level}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={skill.indicator}><motion.span initial={{ width: 0 }} whileInView={{ width: `${skill.indicator}%` }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 + i * 0.08 }} /></span>}
                   </motion.div>
                 ))}
               </div>

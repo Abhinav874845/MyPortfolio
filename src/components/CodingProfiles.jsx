@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { Code2, Braces, ExternalLink } from "lucide-react";
+import { Code2, Braces, ExternalLink, BriefcaseBusiness } from "lucide-react";
 import { hasValue, profile } from "../data/profile";
 import "./ProfessionalSections.css";
 
 const profiles = [
   { name: "LeetCode", description: "Practice problems, data structures, and algorithms.", url: profile.leetcode, icon: Braces },
   { name: "GitHub", description: "Explore my repositories and development work.", url: profile.github, icon: Code2 },
+  { name: "LinkedIn", description: "Connect with me and follow my professional journey.", url: profile.linkedin, icon: BriefcaseBusiness },
 ];
 
 export default function CodingProfiles() {

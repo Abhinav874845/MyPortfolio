@@ -1,0 +1,5 @@
+body.modal-open{overflow:hidden}.leetcode-total>span[aria-live=polite]{color:var(--text);font-size:clamp(34px,6vw,48px);font-weight:800;line-height:1.1}.leetcode-total>span[aria-live=polite] strong{color:inherit;font-size:inherit}
+.hero{position:relative;isolation:isolate}.hero:before{content:"";position:absolute;z-index:-1;inset:10% -15% 0 25%;pointer-events:none;background:radial-gradient(ellipse at 70% 20%,#8b5cf61c,transparent 58%),radial-gradient(ellipse at 40% 75%,#06b6d410,transparent 55%);animation:ambient-shift 14s ease-in-out infinite alternate}
+@keyframes ambient-shift{to{transform:translate3d(-2%,2%,0) scale(1.05);filter:hue-rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.hero:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.typing-cursor{display:none!important}}
